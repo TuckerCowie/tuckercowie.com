@@ -105,9 +105,9 @@
   --w-num: 11rem;
   --w-portrait: 15rem;
   --w-tok: 9rem;
-  --w-tokval: 8rem;
+  --w-tokval: 13rem;
   --w-spec: 12rem;
-  --w-swatch: 11.5rem;
+  --w-swatch: 15rem;
   --measure-wide: 56rem;
   --t9: clamp(2.6rem, 9vw, 6.5rem);
   --w-fl: 8rem;
@@ -2015,7 +2015,9 @@ body[data-page="profile"] main > .c-statements, body[data-page="profile"] main >
 .swatch__chip { height: var(--s8); border: 0; border-bottom: 1px solid var(--line); box-shadow: inset 0 0 0 1px var(--line-soft); }
 .swatch code { padding-inline: var(--s3); font-size: var(--t-0); }
 .swatch__name { margin-top: var(--s2); }
-.swatch__value { padding-bottom: var(--s3); font-size: var(--t-1); }
+.swatch__value { padding-bottom: var(--s3); font-size: var(--t-1); overflow-wrap: normal; white-space: nowrap; }
+.swatch__chip { height: var(--s9); }
+.token dd code { white-space: nowrap; overflow-wrap: normal; }
 .tokengroup > .c-sublabel { color: var(--dim); font-size: var(--t-1); }
 .token { padding: 0; min-height: var(--s5); }
 .token dt code, .token dd code { font-size: var(--t-1); }
@@ -2065,14 +2067,25 @@ body[data-page="notfound"] .pagehead__intro a { min-height: var(--s7); padding: 
   body[data-page="work"] .c.c-pagehead { padding-bottom: var(--s3); }
   .c-filters .filter { padding: 0; }
   .c-filters .c-sublabel { min-height: var(--s5); }
-  .filter__list { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--s2) * -1); padding: var(--s2); gap: var(--s2); scrollbar-width: thin; }
-  .filter__list li { flex: none; }
-  .c-filters .chip { padding: 0 var(--s3); white-space: nowrap; }
+  .filter__list { flex-wrap: wrap; gap: var(--s1); padding-bottom: var(--s2); }
+  .c-filters .chip { padding: 0 var(--s2); min-height: var(--s5); font-size: var(--t-1); }
+  .c-filters .c-sublabel { min-height: var(--s5); margin-top: var(--s1); }
   .number dd { font-size: var(--t8); }
   .principles li { font-size: var(--t1); }
   .collection__name { font-size: var(--t1); }
   .collection a { padding-right: var(--s7); }
   body[data-page="notfound"] .c-pagehead .c-title { font-size: var(--t7); }
+}
+
+@media (max-width: 900px) {
+  .swatch__value, .token dd code { white-space: normal; overflow-wrap: anywhere; }
+  .tokengroup[data-kind="size"] .token dd { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 720px) {
+  .swatches { grid-template-columns: minmax(0, 1fr); }
+  .swatch { grid-template-columns: var(--w-fl) minmax(0, 1fr); grid-template-rows: auto auto; align-items: center; }
+  .swatch__chip { grid-row: 1 / span 2; height: 100%; min-height: var(--s8); }
+  .swatch__name { margin-top: var(--s2); }
 }
 
 /* ---------- motion: chrome only, once or slow, never on text ---------- */

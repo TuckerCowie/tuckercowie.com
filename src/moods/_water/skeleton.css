@@ -1103,3 +1103,31 @@ table.ledger tbody tr { padding-block: var(--sp-3); }
   table.index .row__year { font-size: var(--fs-h3); }
   .filter__list { gap: 0; }
 }
+
+/* ---------- round 5, finishing ---------- */
+
+.c-ledger > .c-head .c-label, .c-nnl > .c-head .c-label { color: var(--accent-text); }
+.verdict__label { color: var(--text-soft); }
+
+@media (min-width: 64.0625rem) {
+  .numbers { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .stage[data-gate] .stage__note { color: var(--accent-text); font-size: var(--fs-mono); }
+}
+
+@media (max-width: 48rem) {
+  .filter { padding-block: 0; gap: 0; }
+  .filter__list { gap: 0 var(--sp-0); }
+  .c-filters { margin-block-start: var(--sp-3); padding-block-start: var(--sp-2); }
+  .c-filters > .c-head { margin-block-end: var(--sp-0); }
+  .site-head .brand__name { letter-spacing: var(--track-type); }
+}
+@media (max-width: 24rem) {
+  .site-head { column-gap: var(--sp-1); }
+  .brand { gap: var(--sp-1); }
+  .brand__name { font-size: var(--fs-micro); letter-spacing: 0; }
+  .brand .mark { display: none; }
+  .switcher__btn { padding-inline: var(--sp-0); font-size: var(--fs-micro); letter-spacing: var(--track-type); }
+  .switcher { gap: 0; }
+  .filter__list { gap: 0; }
+  .chip { padding-inline: var(--sp-0); }
+}
