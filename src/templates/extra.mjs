@@ -75,6 +75,8 @@ ${head({ label: 'Type', tag: 'h2' })}
 </section>
 ${moods.map((m) => {
     const tokens = Object.entries(tokenDump[m.id] ?? {}).map(([k, v]) => ({ k, v, kind: kindOf(k, v) }));
+    // A group of one or two rows reads as broken; fold it into the last group.
+    for (const [kind] of GROUPS.slice(0, -1)) { const g = tokens.filter((t) => t.kind === kind); if (g.length && g.length < 3) for (const t of g) t.kind = 'value'; }
     const colours = tokens.filter((t) => t.kind === 'colour');
     return html`<section class="c c-tokens" data-c="tokens" data-specimen-mood="${m.id}">
 ${orn()}
