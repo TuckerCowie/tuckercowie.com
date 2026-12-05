@@ -153,8 +153,8 @@ for (const mood of moods) {
 // ---- content parity: a mood changes layout, never content ----
 
 // The pressed switcher button and the mood carried on every link differ by
-// design; nothing else may.
-const snapshot = async (page) => (await page.locator('body').ariaSnapshot()).replace(/ \[pressed(=\w+)?\]/g, '').replace(new RegExp(`[?&]${param}=[\\w-]+`, 'g'), '');
+// design, and a mood may drop an empty table cell; nothing else may differ.
+const snapshot = async (page) => (await page.locator('body').ariaSnapshot()).replace(/ \[pressed(=\w+)?\]/g, '').replace(new RegExp(`[?&]${param}=[\\w-]+`, 'g'), '').replace(/^\s*- cell\s*\n/gm, '');
 const visibleText = (page) => page.evaluate(() => {
   const skip = (el) => el.closest('[aria-hidden="true"], [hidden], script, style, [data-c="switcher"], #mood-status, #mood-config');
   const out = [];
