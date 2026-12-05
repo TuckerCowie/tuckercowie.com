@@ -14,7 +14,8 @@ const TYPES = {
 
 export function serve(dir, port = 4173) {
   const server = http.createServer((req, res) => {
-    let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+    let p;
+    try { p = decodeURIComponent(new URL(req.url, 'http://x').pathname); } catch { res.writeHead(400).end('Bad request'); return; }
     if (p.endsWith('/')) p += 'index.html';
     let file = path.join(dir, p);
     if (!file.startsWith(dir)) { res.writeHead(403).end(); return; }

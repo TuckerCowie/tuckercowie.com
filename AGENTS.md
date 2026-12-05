@@ -38,6 +38,10 @@ summary: One line under the title in the index.
 visibility: draft                   # draft (default) or public
 goals: [...]                        # case studies: goals, my_role, methodology, outcome
 confidentiality: Why visuals are limited.   # optional, shows the marker
+links: [{ label: Live site, href: "https://example.com" }]   # optional
+order: 0                            # optional, breaks ties within a year
+details_label: Details              # optional: Details or Background
+draft_note: What is still to confirm.       # optional, shows a Draft tag
 ---
 
 Intro paragraphs: the Details text. No images here.
@@ -60,6 +64,7 @@ Two or three sentences in the first person.
 
 - Each `##` is one plate. A process plate takes at most one image. The
   reserved headings `Solution` and `In action` may hold several.
+- Only case studies and workshops take plates.
 - A plate with no image is the written variant. It needs no special markup.
 - Alt text and a caption are required on every image.
 - Use the same spelling for an organisation or a skill as existing entries.

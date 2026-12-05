@@ -94,6 +94,7 @@ const systemsSchema = z.strictObject({
   principles: z.array(text).default([]),
   published: z.array(link).default([]),
   published_note: text.optional(),
+  draft: z.boolean().default(false),
 });
 
 const nnlSchema = z.strictObject({
@@ -324,6 +325,7 @@ export function loadContent(root, { preview = false, extraEntryDirs = [] } = {})
   for (const s of profile.statements) if (s.draft) flags.push(`content/profile/profile.yaml: the statement "${s.label}" has draft: true`);
   for (const r of profile.career) if (r.draft) flags.push(`content/profile/profile.yaml: the career row "${r.role}, ${r.organisation}" has draft: true`);
   if (nnl.draft) flags.push('content/now-next-later.yaml: draft: true');
+  if (systems.draft) flags.push('content/systems.md: draft: true');
   for (const e of entries) if (e.visibility === 'public' && e.draft_note) flags.push(`${e.file}: a public entry still has a draft_note ("${e.draft_note}")`);
 
   const total = entries.length;

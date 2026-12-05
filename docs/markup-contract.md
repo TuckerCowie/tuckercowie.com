@@ -102,7 +102,7 @@ body[data-page]                       home | work | entry | ledger | profile | s
       span.switcher__label
       button.switcher__btn[data-mood-set][aria-pressed] > span.switcher__glyph + span.switcher__name
   main#main
-  footer.site-foot.c[data-c=foot]
+  footer.site-foot.c[data-c=foot]        (Home has no footer; in a preview build it has only p.foot__preview)
     span.c-orn, p.foot__name, p.foot__action > a.foot__email (+ span.draft), p.foot__top > a, p.foot__preview
 ```
 
@@ -257,6 +257,19 @@ div.c.c-method[data-c=method] > c-head ; section.method__section[--i] > h2.metho
 section.c.c-principles[data-c=principles] > c-head ; ul.principles > li
 section.c.c-published[data-c=published] > c-head ; ul.links? ; p.published__note
 ```
+
+## Resume (`data-page=resume`)
+
+`article.resume > header.c.c-pagehead.c-resumehead` (c-head ; `h1.c-title` ;
+`p.resume__identity > span.id-line` ; `p.resume__contact > a.resume__email +
+span.resume__url` ; `p.resume__lead`), then `section.c.c-career` (the same
+`ol.career` as Profile), `section.c.c-resumework > ul.resume__work > li`
+(`span.career__when + span.career__role + span.career__org`) and
+`section.c.c-education > ul.education`. Print rules live in
+`src/styles/base.css`.
+
+An entry may also carry `ul.links > li > a.link` directly under
+`article.entry`, after its plates, when its frontmatter lists `links`.
 
 ## Specimen (`data-page=specimen`)
 

@@ -81,6 +81,7 @@ for (const [name, dir] of [['absolute', out], ['relative', outRel]]) {
       for (const [, raw] of refs) {
         if (/^(https?:|mailto:|data:)/.test(raw)) continue;
         const clean = raw.split(/[?#]/)[0];
+        if (name === 'relative' && clean.startsWith('/')) { broken.push(`${rel(file)} -> ${raw} (a root-absolute address in a relative build)`); continue; }
         let target = clean.startsWith('/') ? path.join(dir, clean) : path.resolve(path.dirname(file), clean);
         if (target.endsWith(path.sep) || (fs.existsSync(target) && fs.statSync(target).isDirectory())) target = path.join(target, 'index.html');
         if (!fs.existsSync(target)) broken.push(`${rel(file)} -> ${raw}`);

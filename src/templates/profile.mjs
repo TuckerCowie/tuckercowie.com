@@ -39,7 +39,7 @@ ${profile.assessments_note ? html`<p class="assessments__note">${profile.assessm
 </section>` : ''}
 <section class="c c-career" data-c="career">
 ${orn()}
-${head({ label: 'Career', tag: 'h2', readout: plural(profile.career.length, 'role', 'roles') })}
+${head({ label: 'Career', tag: 'h2' })}
 <ol class="career" role="list" style="--n:${profile.career.length}">${profile.career.map((r, i) => html`<li class="career__row" style="--i:${i + 1}"><span class="career__when">${r.from ? `${r.from} to ${r.to ?? 'now'}` : 'Now'}${r.draft ? html` ${draftTag()}` : ''}</span> <span class="career__role">${r.role}</span> <span class="career__org">${r.organisation}</span>${r.note ? html` <span class="career__note">${r.note}</span>` : ''}</li>`)}</ol>
 ${profile.education.length ? html`<h3 class="c-sublabel">Education and training</h3>${list('ul', profile.education.map((e) => html`<span class="edu__title">${e.title}</span> <span class="edu__org">${e.organisation}</span>${e.when ? html` <span class="edu__when">${e.when}</span>` : ''}`), 'education')}` : ''}
 <p class="career__resume"><a href="${ctx.u('/resume/')}">Printable resume</a></p>
@@ -52,7 +52,7 @@ export function systemsPage(ctx) {
   const stages = systems.pipeline;
   const body = html`<section class="c c-pagehead" data-c="pagehead">
 ${orn()}
-${head({ label: 'Systems' })}
+${head({ label: 'Systems', draft: systems.draft })}
 <h1 class="c-title">${title(systems.title)}</h1>
 <div class="prose pagehead__intro"><p>${systems.lede}</p></div>
 </section>

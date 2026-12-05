@@ -64,7 +64,11 @@
     }
     var q = new URLSearchParams(location.search);
     axes.forEach(function (ax) { q.delete(ax); });
-    if (on.length > 1) on.forEach(function (ax) { q.set(ax, state[ax]); });
+    // A copy of the site built with relative links must keep its own path,
+    // or every other link on the page would resolve from the wrong folder.
+    var fixed = all.getAttribute('href').charAt(0) !== '/';
+    if (fixed) target = new URL(location.href);
+    if (on.length > 1 || fixed) on.forEach(function (ax) { q.set(ax, state[ax]); });
     var s = q.toString();
     return target.pathname + (s ? '?' + s : '');
   }
@@ -83,4 +87,5 @@
 
   read();
   show();
+  retitle();
 })();

@@ -72,7 +72,7 @@ ${head({ label: 'Type', tag: 'h2' })}
 <div class="type__row"><p class="c-sublabel">Label</p><p class="c-label">Plate</p></div>
 <div class="type__row"><p class="c-sublabel">Caption</p><p class="artifact__caption"><span class="fig-label">Figure</span> <span class="fig-text">A caption under an artifact.</span></p></div>
 <div class="type__row"><p class="c-sublabel">Status</p><ul class="legend__list" role="list">${Object.entries(STATUSES).map(([k, v]) => html`<li><span class="status" data-status="${k}">${v}</span></li>`)}</ul></div>
-<div class="type__row"><p class="c-sublabel">Tags</p><p>${draftTag()} <span class="type-tag" data-type="case-study">Case study</span> <a class="chip" href="${ctx.u('/work/')}" aria-current="true">All</a> <a class="chip" href="${ctx.u('/work/')}">Talk <span class="chip__n">1</span></a> <a class="tag" href="${ctx.u('/work/')}">Service Design</a></p></div>
+<div class="type__row"><p class="c-sublabel">Tags</p><p>${ctx.preview ? html`${draftTag()} ` : ''}<span class="type-tag" data-type="case-study">Case study</span> <a class="chip" href="${ctx.u('/work/')}" aria-current="true">All</a> <a class="chip" href="${ctx.u('/work/')}">Talk <span class="chip__n">1</span></a> <a class="tag" href="${ctx.u('/work/')}">Service Design</a></p></div>
 </div>
 </section>
 ${moods.map((m) => {

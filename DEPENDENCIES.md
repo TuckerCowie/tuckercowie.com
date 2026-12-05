@@ -3,7 +3,7 @@
 There is no house default stack. Each dependency is here for a stated reason.
 Add a line to this file in the same commit that adds a dependency.
 
-The site is a hand-rolled Node build (`src/build/`, under a thousand lines)
+The site is a hand-rolled Node build (`src/build/`, about a thousand lines)
 with no framework. The parts that matter here (compiling one stylesheet per
 mood, the head snippet that picks a mood before first paint, validating
 structured Markdown, the checks) are custom in any stack. A framework would

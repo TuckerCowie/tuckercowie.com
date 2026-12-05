@@ -18,6 +18,7 @@ A production build refuses to run until these are resolved.
 | 2 | The identity line. It reads "Product and design leader. Head of Product and Operations, NarrowStack. Independent work as Cowie Creative." | Shown with a Draft tag. Remove `identity` from `drafts` in `content/site.yaml` to approve |
 | 3 | Your NarrowStack start date | The career row reads "Now" with a Draft tag |
 | 4 | The mission line. It is quoted in the brief as "to explore deeply and share faithfully" but its source is not in this repo | Shown on Profile with a Draft tag |
+| 5a | The Systems page copy | `draft: true` in `content/systems.md`; shown with a Draft tag |
 | 5 | Now, next, later. I filled it from the brief: this site now; three written studies and the skill links next; more moods later | Shown with a Draft tag |
 | 6 | Approval of every entry. Each one is `visibility: draft` | Only preview builds show them. Change to `public` entry by entry |
 
@@ -32,6 +33,8 @@ A production build refuses to run until these are resolved.
 | 11 | "Best in show at an international IoT hackathon" is in the audit but on none of the 41 board frames | Left out everywhere |
 | 12 | Store and site links. The board shows App Store and Google Play badges, a Company Video button and four printed addresses. None could be checked from the build environment | No outbound links on any entry |
 | 13 | A location line and one talk appear in the reference studies but not in this repo | Left out (see the private list) |
+| 32 | The years of the Agent skill system and the Control plane. No source dates either | Both show 2026 with a Draft tag |
+| 33 | The four earlier Arundo titles, July 2016 to February 2019. The audit says only "Four earlier positions" | The career row reads "Four earlier positions" |
 
 ## Dates that disagree
 
@@ -56,6 +59,14 @@ Confirm or reverse each. The originals are untouched in `docs/product/source/`.
 | 23 | The portrait is the one from the board's closing frame | Used on Profile only |
 | 24 | "Wordmark designed by Primer Grey" is credited on the board | The credit is kept in the Logo design plate |
 
+## Images in the source folder
+
+| # | Question | What the build did |
+|---|---|---|
+| 34 | `docs/product/source/board/frames/` and `smart-pool-crm/img/` hold the board captures as they were when the build began, unblurred. They show what the site's own images hide: other people's names and faces, a street address on a wireframe, document addresses, and the operator screens of the 48hr Visiontype. They are in this public repo and in its history | Left as they were, because they are your source material and removing them from history rewrites the branch. Every image the site uses is a separate, blurred copy. Decide whether to remove the folder and rewrite history |
+| 35 | The solution collage of the Smart Pool CRM includes a video still of a man by a pool | Kept, as on the board. The address, map and service history in the same collage are now blurred |
+| 36 | The Pinterest screenshot shows the path of your own public Pinterest account, and one workshop photo shows part of a name on a wall sign | Left as they are |
+
 ## Copy I changed
 
 | # | Question | What the build did |
@@ -64,7 +75,7 @@ Confirm or reverse each. The originals are untouched in `docs/product/source/`.
 | 26 | Typos on the board: "where absorbed", "undo friction", "costs too much", "had already began", "getting the way of", "costs implications", "session in (afternoon)" | Corrected on the site. The transcriptions keep the originals, marked "as written" |
 | 27 | Headings are sentence case ("Work environment") where the board uses title case | Changed to match the site's plain headings |
 | 28 | Captions and alt text for every artifact are mine: the board has none | Short noun phrases that say what the image shows |
-| 29 | Collection introductions, the Works ledger summaries and the Systems page are my wording from `research/systems-map.md` and the audit | Draft |
+| 29 | Collection introductions, the Works ledger summaries and the Systems page are my wording from `research/systems-map.md` and the audit | Draft. Systems carries `draft: true`, which blocks a production build until you remove it |
 
 ## Design questions from the brief, still open
 
@@ -80,3 +91,9 @@ portrait on Profile instead of Home.
 |---|---|---|
 | 30 | Domain registrar and host | None configured. `npm run build` writes a static `dist/` that any static host serves |
 | 31 | First readers: the brief asks for three people to say back what you do after two minutes | Not done. It needs people |
+
+## Not built
+
+Two "should" items in the brief are deferred: assessment results shown as
+change over time (the profile holds one line per assessment), and downloads
+on entries (entries take links only).

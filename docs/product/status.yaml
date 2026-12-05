@@ -7,7 +7,7 @@ brand_name: Tucker Cowie
 one_liner: >-
   Tucker Cowie's portfolio: the work and how it was made, how to work with
   him, and the system he builds with.
-status: idea
+status: built
 context: personal
 mode: passion
 stakes_tier: solo
@@ -29,8 +29,8 @@ deploy:
 links:
   product_home: docs/product/
   vault: null
-next_action: "Run the build goal: three launch moods (Still Water, Deep Water, Cyber) from docs/product/intent.md and docs/product/design/"
-blocked_on: null
+next_action: "Tucker reviews the preview and answers docs/product/build/needs-tucker.md; then approve entries one by one, set the email address and run a production build"
+blocked_on: "Tucker: the questions in docs/product/build/needs-tucker.md"
 kill_thresholds: []
 runs:
   - skill: bip
@@ -39,4 +39,10 @@ runs:
     status: done
     artifacts: [docs/product/research/braindump.md, docs/product/research/interview.md, docs/product/intent.md]
     headline: "One ledger, three doors (Work, Profile, Systems) in the board's case-study grammar; verdict Strong with one named weakness (nothing written up after 2021); proceed, capturing post-2021 projects in writing"
-updated: 2026-11-24
+  - skill: build-goal
+    stage: build
+    date: 2026-12-05
+    status: done
+    artifacts: [src/, content/, checks/, docs/markup-contract.md, docs/product/build/critic-log.md, docs/product/build/needs-tucker.md, docs/product/build/new-mood-test.md, docs/product/build/screenshots/]
+    headline: "Static site in three moods from one markup; 13 draft entries including the five board case studies; 27 static and 169 browser checks pass; all 21 page and mood pairs picked blind over their reference study on the final build; a production build waits on Tucker's answers"
+updated: 2026-12-05

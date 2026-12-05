@@ -16,20 +16,22 @@ const inline = (s) => raw(renderInline(s));
 
 export function summaryPlate(ctx, e, { level = 'h1' } = {}) {
   const plates = e.plates.length;
+  // Products sit in the ledger, not the index, so they have no filter pages.
+  const indexed = e.type !== 'product';
   const fields = [
     e.role && { key: 'role', label: 'Role', value: e.role },
     { key: 'date', label: 'Date', value: e.date_label },
-    e.organisation && { key: 'organisation', label: 'Organisation', value: e.organisation, href: `/work/org/${slugify(e.organisation)}/` },
+    e.organisation && { key: 'organisation', label: 'Organisation', value: e.organisation, href: indexed ? `/work/org/${slugify(e.organisation)}/` : null },
     e.status && { key: 'status', label: 'Status', value: STATUSES[e.status], status: e.status },
   ].filter(Boolean);
   return html`<header class="c c-summary" data-c="summary" data-type="${e.type}">
 ${orn()}
 ${head({ label: 'Summary', readout: plates ? plural(plates, 'plate', 'plates') : null, draft: Boolean(e.draft_note) })}
-<p class="crumb"><a href="${ctx.u('/work/')}">Work</a> <span class="crumb__sep" aria-hidden="true"></span> <a class="crumb__type" href="${ctx.u(`/work/type/${e.type}/`)}">${TYPES[e.type].label}</a></p>
+<p class="crumb"><a href="${ctx.u('/work/')}">Work</a> <span class="crumb__sep" aria-hidden="true"></span> <a class="crumb__type" href="${ctx.u(indexed ? `/work/type/${e.type}/` : '/work/ledger/')}">${indexed ? TYPES[e.type].label : 'Works ledger'}</a></p>
 <${raw(level)} class="c-title summary__title">${title(e.title)}</${raw(level)}>
 ${e.summary ? html`<p class="summary__line">${e.summary}</p>` : ''}
 <dl class="fields" style="--n:${fields.length}">${fields.map((f, i) => html`<div class="field" data-field="${f.key}" style="--i:${i + 1}"><dt>${f.label}</dt><dd>${f.status ? html`<span class="status" data-status="${f.status}">${f.value}</span>` : f.href ? html`<a href="${ctx.u(f.href)}">${f.value}</a>` : f.value}</dd></div>`)}</dl>
-${e.skills.length ? html`<div class="skills"><p class="c-sublabel">Skills</p><ul class="tags" role="list" style="--n:${e.skills.length}">${e.skills.map((s, i) => html`<li style="--i:${i + 1}"><a class="tag" href="${ctx.u(`/work/skill/${slugify(s)}/`)}">${s}</a></li>`)}</ul></div>` : ''}
+${e.skills.length ? html`<div class="skills"><p class="c-sublabel">Skills</p><ul class="tags" role="list" style="--n:${e.skills.length}">${e.skills.map((s, i) => html`<li style="--i:${i + 1}">${indexed ? html`<a class="tag" href="${ctx.u(`/work/skill/${slugify(s)}/`)}">${s}</a>` : html`<span class="tag">${s}</span>`}</li>`)}</ul></div>` : ''}
 ${e.confidentiality ? html`<p class="marker" data-marker="confidential"><span class="marker__label">Confidentiality</span> <span class="marker__text">${e.confidentiality}</span></p>` : ''}
 </header>`;
 }

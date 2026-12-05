@@ -1,5 +1,6 @@
 ---
 title: Systems
+draft: true
 lede: How I build with AI agents. One person, a small fleet of agents, and the discipline of a small engineering team.
 pipeline:
   - { name: Capture }

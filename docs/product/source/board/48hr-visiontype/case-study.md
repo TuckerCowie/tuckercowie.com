@@ -66,20 +66,7 @@ Heading: none. The frame is a close-up of the Step 1 screenshot with its caption
 
 Caption: Step 1 Analysts "plan" for various operating conditions by creating playbooks in advance of scheduled shifts. ("Step 1" is set in bold.)
 
-Image: a desktop app window, sharp at this size. Text in the screenshot:
-- Window title bar: Preview : Pipeline Power Optimization (Master @ 902ec48); timer 00:00
-- App bar: a solid red block where a logo would be; Real-Time Flow Optimizer; a sliders icon; [name withheld] (with a small photo avatar)
-- Asset: WT-10 (drop-down). Tabs: Plan (selected, red), Operate, Evaluate
-- Left list: Playbooks; button "Add"; Original Playbook, Last Update: 8/23/2018; Special Playbook, Last Update: 8/23/2018; New Playbook (red, selected, with a red x), Last Update: 5 seconds ago
-- Main: New Playbook (with pencil icon); From 8/17/2018; To 8/17/2018; buttons "Discard Changes" and "Save"
-- Description: This operations configuration is designed to deliver the indicated range of product and save an estimated $3400 and $0.05 on power and drag reducing agent respectively, over the time frame specified in the Opportunity description shown to the right.  This operations configuration is a common configuration that the Operator may be alerted to in the colder months.
-- Configuration tabs: Normal; Peak Shavings; Add new play
-- Target Flow Rates; button "Add New Flow Rate"
-- First table, heading 65,000 bpd (0-2700 bph). Columns: Location; Pump Status; DRA Concentration PPMv. Rows: Odessa, #3 or #4, n/a; Gaines, #5 or #6 or OFF, n/a; Weems, OFF, 0; Slaughter, #5 or #6, 0; Pep, OFF, 0; Olton, #6, 0; Dimmit, OFF, 0; Palo Duro, #1 or #2 or OFF, 0
-- Predicted Impact tiles: 20% $3400 Daily Savings; $0.05 Average Electrical Cost Per Barrel; 0.45 tons Carbon Impact
-- Second table, heading 70,000 bpd (2700-2900 bph), same columns and the same eight rows and values as the first; same three Predicted Impact tiles
-- Notes: 9/13/2018 13:04:25, [name withheld], "Pep and Olton station DRA test for LP-150 (EXP-131)"; 9/13/2018 13:02:13, [name withheld], "Slaughter and Olton heat exchangers assumed to shear DRA 100%, follow DRA injection guidelines regardless of pump status"; an empty box "Add a note"
-- Footer: Powered by ARUNDO
+Image: a screenshot of the prototype. The text inside it is not transcribed here: the screens show an operator's pipeline data, and the plate carries a confidentiality line.
 
 ## Frame 40
 Frame title: 40 Step 2
@@ -88,17 +75,7 @@ Heading: none. Close-up of the Step 2 screenshot with its caption; the right edg
 
 Caption: Step 2 Operators monitor variables and conditionally switch "plays" to optimize for cost and production. ("Step 2" is set in bold.)
 
-Image: a desktop app window with a map. Text in the screenshot:
-- Window title bar: Preview : Pipeline Power Optimization (Master @ 902ec48); timer 00:00
-- App bar: red logo block; Real-Time Flow Optimizer; sliders icon; [name withheld] (with avatar)
-- Asset: WT-10; Last Refresh: 8/23/2018 13:26:05. Tabs: Plan, Operate (selected, red), Evaluate
-- Map of west Texas towns (for example Midland, Odessa, Garden City, Sterling City, Water Valley, Carlsbad) with a dashed pipeline line through green, yellow and red circular markers
-- Floating panel with tabs Pumps (selected), DRA, Electrical, Gas; a pink line chart with axis 800, 400, 0 and "hp"; times 16:33:30 (-05:00) and 16:33:44 (-05:00)
-- Legend: Within Playbook Bounds; Trending out of Bounds; Outside of Playbook Bounds
-- Right panel, Configuration: Special Playbook; Play: Normal; Flow Rate: 65,000 bpd (0-2700 bph); Overlay: off
-- Opportunities: Switch to "peak shaving" play; 100% confidence, Expires 08/13/2018 14:43:23 CST; 60% Electricity Cost Savings ($0.005/kWh); buttons "Acknowledge" and "Dismiss"
-- History: Switch to "normal" play, 23% Electricity Cost Savings ($0.002/kWh), Acknowledged 08/13/2018 14:43:23 CST (green tick); Switch to "peak shaving" play, 45% Electricity Cost Savings ($0.004/kWh), Acknowledged 08/13/2018 14:43:23 CST (green tick); Switch to "demand response" play, 36% Electricity Cost Savings ($0.003/kWh), Expired 08/13/2018 14:43:23 CST (red cross)
-- Footer: Powered by ARUNDO
+Image: a screenshot of the prototype. The text inside it is not transcribed here: the screens show an operator's pipeline data, and the plate carries a confidentiality line.
 
 ## Frame 41
 Frame title: 41 Step 3
@@ -107,15 +84,4 @@ Heading: none. Close-up of the Step 3 screenshot with its caption; the right edg
 
 Caption: Step 3 The whole ops team evaluates performance and creates better plans for the next production shift. ("Step 3" is set in bold.)
 
-Image: a desktop app window on the Evaluate tab. Text in the screenshot:
-- Window title bar: Preview : Pipeline Power Optimization (Master @ 902ec48); timer 00:00
-- App bar: red logo block; Real-Time Flow Optimizer; sliders icon; [name withheld] (with avatar)
-- Asset: WT-10. Tabs: Plan, Operate, Evaluate (selected, red)
-- Left list: Playbooks; Original Playbook, Last Update: 8/23/2018; Special Playbook (red, selected), Last Update: 8/23/2018
-- Main: Special Playbook; From 8/17/2018; To 8/17/2018
-- Description: same text as in Frame 39
-- Performance, button "Download Source Data"; tabs Overall; Electrical (selected); DRA; Gas
-- Tiles: 20% $3400 Daily Savings; $0.05 Average Electrical Cost Per Barrel; 0.45 tons Carbon Impact
-- Line chart, y axis "kWh" with 25,000, 15,000, 10,000, 5,000; x axis dates 2012-08-28, 9-8, 9-20, 10-2, 2012-10-11, 10-26, 11-7, 11-20; a red line over a grey band; tooltip "2012-10-11 3.3360734074" (the x-axis label near "10-14" is partly covered, shown as "4")
-- Notes: 9/13/2018 13:04:25, [name withheld], "Pep and Olton station DRA test for LP-150 (EXP-131)"; 9/13/2018 13:02:13, [name withheld], "Slaughter and Olton heat exchangers assumed to shear DRA 100%, follow DRA injection guidelines regardless of pump status"
-- Footer: Powered by ARUNDO
+Image: a screenshot of the prototype. The text inside it is not transcribed here: the screens show an operator's pipeline data, and the plate carries a confidentiality line.
