@@ -122,6 +122,10 @@
   --w-chip: 5rem;
   --h-chip: 3.5rem;
   --w-tname: 8.5rem;
+  --w-fname: 10rem;
+  --w-fstack: 22rem;
+  --w-sizev: 4.5rem;
+  --t-sample: 1.875rem;
 }
 
 @media (max-width: 720px) {
@@ -1604,7 +1608,6 @@ body[data-page="notfound"] .pagehead__intro a:hover { border-color: var(--neon);
 
 .c-tokens { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s7); row-gap: var(--s6); align-content: start; }
 .c-tokens > .c-head { grid-column: 1 / -1; margin-bottom: 0; }
-.c-tokens > .tokengroup[data-kind="colour"], .c-tokens > .tokengroup[data-kind="size"], .c-tokens > .tokengroup[data-kind="value"] { grid-column: 1 / -1; }
 .tokengroup { min-width: 0; }
 .tokengroup > .c-sublabel { margin-bottom: var(--s3); }
 .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--w-swatch), 1fr)); gap: var(--s2); }
@@ -1621,7 +1624,6 @@ body[data-page="notfound"] .pagehead__intro a:hover { border-color: var(--neon);
 .tokengroup[data-kind="size"] .tokenlist { columns: 2; column-gap: var(--s7); }
 .tokengroup[data-kind="size"] .token dd { display: grid; grid-template-columns: var(--w-tokval) minmax(0, 1fr); column-gap: var(--s3); align-items: center; }
 .token__bar { display: block; justify-self: start; block-size: var(--s2); inline-size: min(var(--v), 100%); min-inline-size: 1px; background: var(--neon); }
-.tokengroup[data-kind="value"] .tokenlist { columns: 2; column-gap: var(--s7); }
 
 .type__rows { display: grid; }
 .type__row { display: grid; grid-template-columns: var(--w-spec) minmax(0, 1fr); column-gap: var(--s5); align-items: start; padding: var(--s4) 0; border-top: 1px solid var(--line-soft); }
@@ -1681,7 +1683,6 @@ body[data-page="notfound"] .pagehead__intro a:hover { border-color: var(--neon);
   .c-resumehead > :not(.c-orn, .c-head) { grid-column: 1; }
   .resume__lead { grid-row: auto; margin-top: var(--s5); }
   .c-tokens { grid-template-columns: minmax(0, 1fr); }
-  .tokengroup[data-kind="size"] .tokenlist, .tokengroup[data-kind="value"] .tokenlist { columns: 1; }
   .type__row { grid-template-columns: minmax(0, 1fr); row-gap: var(--s2); }
   .token { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); column-gap: var(--s3); }
   .tokengroup[data-kind="size"] .token dd { grid-template-columns: minmax(0, 1fr); row-gap: var(--s1); }
@@ -2027,7 +2028,6 @@ body[data-page="profile"] main > .c-statements, body[data-page="profile"] main >
 .tokengroup[data-kind="size"] .tokenlist { columns: 2; column-gap: var(--s7); }
 .tokengroup[data-kind="size"] .token dd { grid-template-columns: var(--w-tokval) minmax(0, 1fr); }
 .token__bar { inline-size: min(calc(var(--v) * var(--bar-k)), 100%); block-size: var(--s2); background: var(--ring-hi); }
-.tokengroup[data-kind="value"] .tokenlist { columns: 2; column-gap: var(--s7); }
 
 /* ---------- 404 ---------- */
 
@@ -2055,7 +2055,6 @@ body[data-page="notfound"] .pagehead__intro a { min-height: var(--s7); padding: 
   .c-filters .filter { grid-template-columns: minmax(0, 1fr); }
   .c-tokens { grid-template-columns: minmax(0, 1fr); }
   .c-tokens > .tokengroup { grid-column: 1; }
-  .tokengroup[data-kind="size"] .tokenlist, .tokengroup[data-kind="value"] .tokenlist { columns: 1; }
   .type__row { grid-template-columns: minmax(0, 1fr); }
   .numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s4); }
   .number:nth-child(odd) { border-left: 0; padding-left: 0; }
@@ -2101,7 +2100,6 @@ body[data-page="notfound"] .pagehead__intro a { min-height: var(--s7); padding: 
 .c-tokens { row-gap: var(--s6); align-items: stretch; }
 .c-tokens > .tokengroup[data-kind="colour"] { grid-column: 1 / -1; grid-row: 2; }
 .c-tokens > .tokengroup[data-kind="font"] { grid-column: 1; grid-row: 3; }
-.c-tokens > .tokengroup[data-kind="value"] { grid-column: 2; grid-row: 3; }
 .c-tokens > .tokengroup[data-kind="size"] { grid-column: 1 / -1; grid-row: 4; }
 
 .tokengroup {
@@ -2198,7 +2196,6 @@ body[data-page="notfound"] .pagehead__intro a { min-height: var(--s7); padding: 
 .token dt code { font-size: var(--t-1); color: var(--ink); font-weight: 500; overflow-wrap: anywhere; }
 .token dd { min-width: 0; }
 .token dd code { font-size: var(--t-1); color: var(--dim); white-space: normal; overflow-wrap: anywhere; line-height: 1.45; }
-.tokengroup[data-kind="font"] .token, .tokengroup[data-kind="value"] .token { grid-template-columns: var(--w-tname) minmax(0, 1fr); }
 
 /* sizes: one panel, four compact columns; the bar sits under the value */
 .tokengroup[data-kind="size"] .tokenlist { columns: 4; column-gap: var(--s6); }
@@ -2207,7 +2204,6 @@ body[data-page="notfound"] .pagehead__intro a { min-height: var(--s7); padding: 
 .token__bar { grid-row: 2; display: block; justify-self: start; min-inline-size: 0; inline-size: min(calc(var(--v) * var(--bar-k)), 100%); block-size: var(--s1); background: var(--neon); }
 
 .c-motifspec { margin-top: var(--s6); }
-.tokengroup[data-kind="value"] .tokenlist, .tokengroup[data-kind="font"] .tokenlist { columns: auto; }
 .token dt code { display: block; line-height: 1.45; }
 
 @media (max-width: 1180px) {
@@ -2229,6 +2225,74 @@ body[data-page="notfound"] .pagehead__intro a { min-height: var(--s7); padding: 
   .tokengroup[data-kind="size"] .tokenlist { columns: 1; }
   .token { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); column-gap: var(--s3); }
   .tokengroup[data-kind="size"] .token dd { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ==========================================================================
+   Round 8, specimen: three panels (colour, fonts, size steps) and a quiet
+   closing line, all full width on one grid. Sizes are drawn at true length.
+   ========================================================================== */
+
+.c-tokens { row-gap: var(--s6); align-items: start; }
+.c-tokens > .tokengroup[data-kind] { grid-column: 1 / -1; grid-row: auto; }
+.c-tokens > .tokens__rest { grid-column: 1 / -1; margin: 0; color: var(--dim); font-size: var(--t-0); max-width: var(--measure); }
+
+body[data-page="specimen"] .c.c-pagehead:not(.c-manualhead, .c-resumehead) {
+  background: linear-gradient(var(--line), var(--line)) 0 100% / 100% 1px no-repeat;
+}
+body[data-page="specimen"] .c-pagehead > .c-head::after { display: none; }
+
+.swatches .swatch__chip { border-color: var(--ring-hi); }
+
+/* fonts: a real sample beside its mono name and stack */
+.tokengroup[data-kind="font"] .token {
+  grid-template-columns: var(--w-fname) minmax(0, 1fr) minmax(0, var(--w-fstack));
+  column-gap: var(--s5);
+  align-items: center;
+  padding: var(--s4) 0;
+}
+.tokengroup[data-kind="font"] .token dd { display: contents; }
+.token__sample { display: block; color: var(--ink); font-size: var(--t-sample); line-height: 1.2; overflow-wrap: anywhere; }
+.tokengroup[data-kind="font"] .token dd code { color: var(--dim); font-size: var(--t-1); }
+
+/* size steps: a ruler, bars on one left edge, name and value in fixed columns */
+.tokengroup[data-kind="size"] .tokenlist { columns: 2; column-gap: var(--s7); }
+.tokengroup[data-kind="size"] .token {
+  grid-template-columns: var(--w-tname) var(--w-sizev) minmax(0, 1fr);
+  column-gap: var(--s3);
+  align-items: center;
+  min-height: var(--s6);
+  padding: var(--s1) 0;
+}
+.tokengroup[data-kind="size"] .token dd { display: contents; }
+.tokengroup[data-kind="size"] .token dt code,
+.tokengroup[data-kind="size"] .token dd code { white-space: nowrap; overflow-wrap: normal; }
+.tokengroup[data-kind="size"] .token dd code { text-align: end; }
+.tokengroup[data-kind="size"] .token__bar {
+  grid-row: auto;
+  align-self: center;
+  justify-self: start;
+  min-inline-size: 0;
+  max-inline-size: none;
+  inline-size: var(--v);
+  block-size: var(--s2);
+  background: var(--neon);
+}
+
+@media (max-width: 1100px) {
+  .tokengroup[data-kind="font"] .token { grid-template-columns: var(--w-fname) minmax(0, 1fr); row-gap: var(--s1); }
+  .tokengroup[data-kind="font"] .token dd code { grid-column: 2; }
+}
+@media (max-width: 900px) {
+  .tokengroup[data-kind="size"] .tokenlist { columns: 1; }
+}
+@media (max-width: 720px) {
+  .tokengroup[data-kind="font"] .token { grid-template-columns: minmax(0, 1fr); }
+  .tokengroup[data-kind="font"] .token dd code { grid-column: 1; }
+  .token__sample { font-size: var(--t3); }
+}
+@media (max-width: 520px) {
+  .tokengroup[data-kind="size"] .token { grid-template-columns: minmax(0, 1fr) auto; row-gap: var(--s1); padding: var(--s2) 0; }
+  .tokengroup[data-kind="size"] .token__bar { grid-column: 1 / -1; }
 }
 
 /* ---------- motion: chrome only, once or slow, never on text ---------- */

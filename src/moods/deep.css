@@ -100,6 +100,12 @@
   --num-min: 10rem;
   --swatch-min: 14rem;
   --tok-name: 12rem;
+  --tok-row: 2.5rem;
+  --tok-val: 5.5rem;
+  --swatch-chip-w: 4rem;
+  --swatch-chip-h: 3rem;
+  --fs-sample: 1.875rem;
+  --fs-sample-sm: 1.5rem;
   --portrait-narrow: 18rem;
   --fs-year: 1.75rem;
   --fs-index: 1.875rem;

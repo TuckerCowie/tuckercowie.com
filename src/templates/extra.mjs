@@ -55,7 +55,7 @@ export function specimenPage(ctx, { tokenDump }) {
   const study = entries.find((e) => e.plates.length > 0);
   const body = html`<section class="c c-pagehead" data-c="pagehead">
 ${orn()}
-${head({ label: 'Specimen' })}
+${head({ label: 'Design system' })}
 <h1 class="c-title">${title('Specimen')}</h1>
 <div class="prose pagehead__intro"><p>Every token and component, in the mood you are viewing. Used by the checks and by anyone adding a mood.</p></div>
 </section>
