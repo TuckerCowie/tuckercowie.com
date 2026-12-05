@@ -20,9 +20,10 @@ styles what is listed here and nothing else.
    Two named exceptions, both controls and not content: a mood may show the
    switcher's `.switcher__name` only for the pressed button, using the
    visually-hidden pattern, and may visually hide `.switcher__label`.
-   A third, for column names: where a mood stacks a table's rows on a narrow
-   screen it may visually hide that table's `thead`, with the visually-hidden
-   pattern and never `display: none`. Each cell must then read on its own.
+   A third, for column names: where a mood stacks a table's cells, on a
+   narrow screen or by design, it may visually hide that table's `thead`,
+   with the visually-hidden pattern and never `display: none`. Each cell
+   must then read on its own.
 4. **No reordering away from reading order.** No `order`, no
    `flex-direction: *-reverse`, no `grid-auto-flow: dense`. Placing children
    in grid areas is fine when the visual order still reads in source order,
@@ -263,13 +264,14 @@ In this order: the page head; `section.c.c-type > div.type__rows >
 div.type__row` (each row a `p.c-sublabel` and a sample set in the real
 component class, so type is shown at true size first); then
 `section.c.c-tokens[data-specimen-mood]` (one per mood; the compiled sheet
-hides the others). Inside it the tokens are grouped by kind:
-`div.tokengroup[data-kind=colour|role|font|size|value] > h3.c-sublabel` then,
-for colours, `ul.swatches > li.swatch > span.swatch__chip + code.swatch__name
-+ code.swatch__value`, and for the rest `dl.tokenlist > div.token > dt + dd`.
-A size token's `dd` also holds an empty `span.token__bar` whose `--v` is the
-token's value, so a mood can draw the length to scale (`inline-size:
-var(--v)`). Then `section.c.c-motifspec` and a whole entry rendered as the
+hides the others). It shows three groups, each `div.tokengroup[data-kind] >
+h3.c-sublabel`: `colour` (`ul.swatches > li.swatch > span.swatch__chip +
+code.swatch__name + code.swatch__value`), `font` (`dl.tokenlist > div.token >
+dt + dd`, the `dd` holding `span.token__sample` set in that face and the
+stack as `code`) and `size` (plain steps from 2px to 112px, smallest first,
+the `dd` holding the value and an empty `span.token__bar` whose `--v` is the
+value: draw it at true length, `inline-size: var(--v)`). A closing
+`p.tokens__rest` counts the tokens not shown. Then `section.c.c-motifspec` and a whole entry rendered as the
 written variant.
 
 ## Hook budget

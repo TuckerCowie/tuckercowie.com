@@ -22,7 +22,7 @@ Written by `tools/critic-log.mjs` from the saved results.
 | Still Water | Specimen | Ours | narrow | 5 |
 | Deep Water | Home | Ours | clear | 1 |
 | Deep Water | Case study | Ours | clear | 3 |
-| Deep Water | Work index | The reference | narrow | 5 |
+| Deep Water | Work index | The reference | narrow | 6 |
 | Deep Water | Works ledger | Ours | narrow | 5 |
 | Deep Water | Profile | Ours | narrow | 4 |
 | Deep Water | Systems | Ours | narrow | 4 |
@@ -33,7 +33,7 @@ Written by `tools/critic-log.mjs` from the saved results.
 | Cyber | Works ledger | Ours | narrow | 4 |
 | Cyber | Profile | Ours | clear | 4 |
 | Cyber | Systems | Ours | narrow | 5 |
-| Cyber | Specimen | The reference | narrow | 5 |
+| Cyber | Specimen | The reference | narrow | 6 |
 
 ## Rounds
 
@@ -885,3 +885,56 @@ Where ours falls short of the pins:
 3. Against D01-09 (dense monochrome panels, hairline frames, tiny mono type): our page's dense section has the density without the order. Columns collide with bars, grid lines cross the data, and nothing groups it. The pin is dense and still strictly gridded.
 4. Against D01-04 (boxed mono stat readout over a dot-matrix grid): our page's bars are not on a shared scale and carry no axis or unit logic. The pin's data graphic is exact and readable at a glance.
 5. Against B03-20 and B03-17 (dials, rings, a large radial readout): ours has no single signature instrument. The chrome is a tick ruler and corner brackets, and the swatch wall is a generic design-system grid.
+
+### Round 6
+
+#### Deep Water, Work index: the reference picked (narrow)
+
+the reference has the calmer and more exact first read. On desktop the eye goes eyebrow, then a large light serif "Work" with real air around it, one filter line, then a list where the year is dimmed to grey-blue and the title carries the row. Each row's meta block is one tight left-aligned stack (bold mono organisation, then type, role, note) on a single column edge, so rows repeat with an even rhythm. That is the mood's idea: big type, short measures, depth through quiet. On the phone the reference keeps the scale, with titles around 40px on generous leading, so it still feels monumental. ours is the more useful tool. It has counts on every filter, a skill filter, an entry count, a sort label and a left rail naming Filters, Index and Collections. Its collections, set as three large serif names under hairlines, are better than the reference's boxed card. But its typography is less resolved in three places. The page title is cut off by the top of the frame. The column heads do not sit over the columns they name ("TITLE ABOUT" and "ORGANISATION TYPE ROLE" run inline over stacked data). The year is set at the same size and brightness as the title, so each row has two competing starts. Its filter block is five lines of small grey text that reads as a tag cloud, and on the phone it fills a whole screen before the first entry. ours wins on function and on the collections; the reference wins on typography, hierarchy and mood, which rank first. The margin is narrow because the reference's phone list is slow to scan (about 300px per entry, with orphaned last words), its right third is empty on desktop, and its collection card is generic.
+
+Defects of ours, most damaging first:
+
+1. Desktop, top of frame: the display title "Work" is clipped by the top edge, with its cap-height cut off and the "WORK" rail label jammed at y=10. The page has no visible top margin, so the monumental moment is lost. Give the title a full top margin of at least 96px.
+2. Desktop, table head (y=366): the column labels do not map to columns. "TITLE" and "ABOUT" sit side by side over a stacked title and summary, and "ORGANISATION TYPE ROLE" sit inline over three stacked lines. The header implies five columns where there are three. Either set real columns or reduce the heads to Year / Entry / Details.
+3. Desktop, rows: the year and the title have the same size, weight and brightness, so each row has two equal starts and the year column reads as loudly as the titles. Dim or shrink the year.
+4. Desktop, right meta column: uneven vertical spacing inside the stack. The organisation sits alone at y=428, then a gap of about 40px, then type and role sit tight at 467 and 493. The organisation aligns with neither the title baseline nor the type line. Certification rows leave a hole where the role would be.
+5. Desktop, filter block (y=135 to 270): five lines of 14px grey text with tiny counts. The Skill group wraps to three lines and "User Research 1" is orphaned alone on the last one. It reads as a tag cloud, with weak separation between the three groups and no clear selected state beyond a thin underline on "All".
+6. Phone, filters: the filter block runs from y=120 to y=630, a full screen of small links before any work appears. The Skill group alone is seven lines. It should collapse or scroll horizontally.
+7. Phone, index head (y=678 to 730): three stacked mono lines, "INDEX", "7 ENTRIES" and "WORK, NEWEST FIRST", say one thing three times with no hierarchy.
+8. Phone, entries: titles drop to about 22px, so the mood loses its monumental scale and reads as a generic list. Line order inside entries is also inconsistent: the summary or confidentiality note comes before the organisation in some rows and is absent in others, so the organisation line shifts position row to row.
+9. Desktop, collections (y=1508 on): "Arundo Analytics" wraps to two lines while its neighbours hold one, so the three captions sit at different heights (1607 vs 1666). The 216px left rail carries only three small labels over the full page height, leaving a lot of dead ground at 1440.
+10. Desktop, title measure: the title column runs from x=400 to x=1070 but the titles and summaries fill less than half of it. Small 14px summary lines such as "Keto became Clyr." float under 40px titles with a weak relation between them.
+
+Where ours falls short of the pins:
+
+1. Against D17-22 (monumental numeral with tiny captions): ours has no single monumental element. The title is clipped, and the years, the obvious candidates, are the same size as the titles instead of making a decisive scale contrast.
+2. Against D14-04 (large pale numerals under thin caps labels, each label centred on its figure): our page's table-head labels do not sit over what they name. The pin's label-to-value alignment is exact; our page's is approximate.
+3. Against K01-29 and K06-05 (one luminous signal on a void): our page's accent is a 1px cyan underline on three "All" links. Nothing on the page is lit, so the dark reads as a dark theme, not as depth.
+4. Against K09-01 (dark as material, with pattern and foil): our page's ground is a flat fill with hairlines. There is no surface quality, no tonal layering and no sign of the mood's slow ripple.
+5. Against K01-26 (tight, evenly spaced small type in ordered panels): our page's filter block and right meta stack have uneven gaps and ragged wraps where the pin's small type is rigorously gridded.
+
+#### Cyber, Specimen: the reference picked (narrow)
+
+the reference reads as a documented design system; ours reads as one good component panel followed by a raw variable dump. Judged from the six screenshots alone, with no crops. - **Usable content:** the reference gives every swatch a name, a value and a role line ("page ground", "status Shipped", "second signal: alerts, insight, gate"). Its type table gives face, weight, pixel size, scale step and case beside each sample, so a stranger can pick a style and know what it is. our page's swatches carry name and value only, and its type rows are labelled by role only. - **Purpose-built panels:** the reference's Space panel draws nine steps as bars at true relative length. Its Corners panel draws each chamfer as an actual shape. Its Dials panel uses segmented meters with large numerals, the nearest thing in either design to an instrument readout. our page's "Sizes and space" is four columns of about 90 private variables with bars capped at column width, so 8rem, 12rem and 19rem all draw the same full bar and the graphic says nothing. - **Typography:** the reference's type table holds a strict two-column grid with even rules and a visible 1.25 scale from 81px down to 13.6px. our page's top Type panel is equally calm and well aligned, but its second screen breaks rhythm with clamp() values wrapping to two and three lines and a Fonts panel that is about 60% empty. - **Where ours is ahead:** ours is truer to the mood. It has the grid void, visible cyan frames with chamfers and corner ticks, one dominant cyan with amber, and it shows live components (status glyphs, tags, caption, epigraph) in the first screen. the reference's frames are close to invisible, and it names magenta as the second signal where the brief asks for amber or orange. That is why the margin is narrow: the reference wins on order, usefulness and specimen craft, and ours wins on atmosphere and live components.
+
+Defects of ours, most damaging first:
+
+1. Sizes and space panel (desktop screen 2, full width): an unedited dump of about 90 custom properties, including private layout internals (--w-orgl, --nudge-a, --svg-halo, --w-princ), in four columns with no grouping or subheads. Type steps, spacing steps and column widths are interleaved, and --t8 and --t9 sit in the middle of the width variables. Group it into Type scale, Space, Frame and Layout widths, and drop the internals.
+2. Same panel, the bars: lengths are clamped to the column width, so 8rem, 9.5rem, 12rem, 15rem and 19rem all render as the same full-width bar, and 0px, 2px and 3px bars are specks. The graphic misreports the data; use one shared scale or remove the bars.
+3. Fonts panel (screen 2, left): three rows in a panel stretched to match its neighbour, leaving about 250px of dead space, more than half the panel. Each face is shown only as a font-family string and is never set in its own face.
+4. Other values panel (screen 2, right): --clear transparent, --bar-k 1, --st var(--dim), --p 66.666% are implementation scraps with no meaning to a reader. The --edge value wraps to two lines and breaks the row rhythm.
+5. Colour panel: three columns of name and value with no role or usage line and no grouping. Surfaces, lines, ink, signal and status colours run together, and near-duplicates (--neon-a, --neon-b, --ring, --ring-dim, --ring-hi) are unexplained. The dark swatches (--void, --bar, --panel, --gridline) cannot be told apart.
+6. Type panel: rows are labelled only by role (DISPLAY, PAGE TITLE). No face, weight, size or step is given, so the type styles are shown but not specified.
+7. Page header: the eyebrow "SPECIMEN" sits directly above the title "SPECIMEN", the same word twice. The short cyan underline beneath the intro and the full-width rule next to it read as two competing dividers.
+8. Sizes panel rhythm: clamp() values wrap to two or three lines (--t3 to --t7, --chamfer-in, --chamfer-s-in), so row heights vary and the four columns do not align across.
+9. Tokens divider (between the Type and Colour panels): "CYBER. THE GAMER." floats far right in small mono as an orphaned tag. The divider says "TOKENS", but the Type panel above it is also part of the system, so the split is unclear.
+10. Label row (Type panel): the sample "PLATE" sits about 4px above the baseline of its row label "LABEL"; the Caption row has the same slip.
+11. Mobile Type panel: Display, Page title and Plate title all wrap to two lines at close sizes, so the scale steps are hard to tell apart. The caption text wraps with a hanging indent that leaves the single word "artifact." on its own line. The tag row wraps and leaves "Service Design" alone on a second line.
+
+Where ours falls short of the pins:
+
+1. No instrument anywhere. The pins centre on dials, rings and big numerals (B03-20, B03-17, D02-02). our page's only data graphic is a 3px bar under each size token, and those bars are clipped so they misreport the values.
+2. Density without order. D01-09 and B03-18 pack tiny mono data into strict, grouped modules; our page's Sizes panel is an ungrouped four-column list with ragged row heights.
+3. Panels sized to their content. Every panel in B03-18 is full; our page's Fonts panel is more than half empty.
+4. Scale contrast in readouts. D02-02 and D09-59 set one huge numeral against small labels. Below the Type panel, everything in ours is one 13 to 14px mono size, so nothing leads.
+5. Signal colour used as a deliberate second accent. D09-15 and D09-28 place orange at chosen points; our page's amber appears only as a dashed draft tag and a swatch, so the page is close to monochrome cyan.

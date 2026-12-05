@@ -118,7 +118,10 @@
   --w-pair: 10rem;
   --w-numc: 14rem;
   --w-princ: 17rem;
-  --bar-k: 0.25;
+  --bar-k: 1;
+  --w-chip: 5rem;
+  --h-chip: 3.5rem;
+  --w-tname: 8.5rem;
 }
 
 @media (max-width: 720px) {
@@ -2086,6 +2089,146 @@ body[data-page="notfound"] .pagehead__intro a { min-height: var(--s7); padding: 
   .swatch { grid-template-columns: var(--w-fl) minmax(0, 1fr); grid-template-rows: auto auto; align-items: center; }
   .swatch__chip { grid-row: 1 / span 2; height: 100%; min-height: var(--s8); }
   .swatch__name { margin-top: var(--s2); }
+}
+
+
+/* ==========================================================================
+   Round 6, specimen: every token group is a framed panel with a title bar,
+   corner cuts and brackets, and a solid fill so the page grid never shows
+   through a table.
+   ========================================================================== */
+
+.c-tokens { row-gap: var(--s6); align-items: stretch; }
+.c-tokens > .tokengroup[data-kind="colour"] { grid-column: 1 / -1; grid-row: 2; }
+.c-tokens > .tokengroup[data-kind="font"] { grid-column: 1; grid-row: 3; }
+.c-tokens > .tokengroup[data-kind="value"] { grid-column: 2; grid-row: 3; }
+.c-tokens > .tokengroup[data-kind="size"] { grid-column: 1 / -1; grid-row: 4; }
+
+.tokengroup {
+  position: relative;
+  isolation: isolate;
+  padding: 0 var(--pad) var(--pad);
+}
+.tokengroup::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(var(--neon), var(--neon)) 100% 0 / var(--brk) var(--bw) no-repeat,
+    linear-gradient(var(--neon), var(--neon)) 100% 0 / var(--bw) var(--brk) no-repeat,
+    linear-gradient(var(--neon), var(--neon)) 0 100% / var(--brk) var(--bw) no-repeat,
+    linear-gradient(var(--neon), var(--neon)) 0 100% / var(--bw) var(--brk) no-repeat,
+    var(--line);
+  clip-path: polygon(var(--chamfer) 0, 100% 0, 100% calc(100% - var(--chamfer)), calc(100% - var(--chamfer)) 100%, 0 100%, 0 var(--chamfer));
+}
+.tokengroup::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  background:
+    linear-gradient(var(--line-soft), var(--line-soft)) 0 calc(var(--head-h) - 1px) / 100% 1px no-repeat,
+    linear-gradient(var(--raise), var(--raise)) 0 0 / 100% var(--head-h) no-repeat,
+    var(--panel);
+  clip-path: polygon(var(--chamfer-in) 0, 100% 0, 100% calc(100% - var(--chamfer-in)), calc(100% - var(--chamfer-in)) 100%, 0 100%, 0 var(--chamfer-in));
+}
+.tokengroup > .c-sublabel {
+  position: relative;
+  height: var(--head-h);
+  margin: 0 calc(var(--pad) * -1) var(--s5);
+  padding-inline: var(--pad);
+  color: var(--neon);
+  font-size: var(--t-0);
+}
+.tokengroup > .c-sublabel::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--pad) / 2 - var(--s1));
+  top: 50%;
+  margin-top: calc(var(--s1) * -1);
+  width: var(--s2);
+  height: var(--s2);
+  background: var(--neon);
+}
+.tokengroup > .c-sublabel::after {
+  height: var(--s2);
+  margin-inline-end: calc(var(--pad) * -1);
+  background: repeating-linear-gradient(90deg, var(--line-soft) 0 1px, transparent 1px var(--tick));
+}
+
+/* colour: three columns of rows, a fixed chip beside two lines of text */
+.swatches { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--s6); row-gap: 0; }
+.swatch {
+  grid-template-columns: var(--w-chip) minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-content: center;
+  align-items: center;
+  column-gap: var(--s4);
+  row-gap: 0;
+  padding: var(--s3) 0;
+  background: var(--clear);
+  border-top: 1px solid var(--line-soft);
+}
+.swatches .swatch__chip {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  width: var(--w-chip);
+  height: var(--h-chip);
+  min-height: 0;
+  border: 1px solid var(--ring-hi);
+  box-shadow: inset 0 0 0 1px var(--panel);
+}
+.swatch code { padding: 0; grid-column: 2; }
+.swatch__name { margin: 0; align-self: end; font-size: var(--t-0); font-weight: 500; color: var(--ink); }
+.swatch__value { padding: 0; align-self: start; margin-top: var(--s1); font-size: var(--t-1); color: var(--dim); white-space: normal; overflow-wrap: anywhere; }
+
+/* token tables: name over a quiet value, steady rhythm */
+.tokenlist { display: block; }
+.token {
+  display: grid;
+  grid-template-columns: var(--w-tname) minmax(0, 1fr);
+  column-gap: var(--s4);
+  align-items: start;
+  min-height: var(--s6);
+  padding: var(--s2) 0;
+  border-top: 1px solid var(--line-soft);
+  break-inside: avoid;
+}
+.token dt code { font-size: var(--t-1); color: var(--ink); font-weight: 500; overflow-wrap: anywhere; }
+.token dd { min-width: 0; }
+.token dd code { font-size: var(--t-1); color: var(--dim); white-space: normal; overflow-wrap: anywhere; line-height: 1.45; }
+.tokengroup[data-kind="font"] .token, .tokengroup[data-kind="value"] .token { grid-template-columns: var(--w-tname) minmax(0, 1fr); }
+
+/* sizes: one panel, four compact columns; the bar sits under the value */
+.tokengroup[data-kind="size"] .tokenlist { columns: 4; column-gap: var(--s6); }
+.tokengroup[data-kind="size"] .token { padding: var(--s2) 0; }
+.tokengroup[data-kind="size"] .token dd { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto var(--s2); row-gap: var(--s1); align-items: start; }
+.token__bar { grid-row: 2; display: block; justify-self: start; min-inline-size: 0; inline-size: min(calc(var(--v) * var(--bar-k)), 100%); block-size: var(--s1); background: var(--neon); }
+
+.c-motifspec { margin-top: var(--s6); }
+.tokengroup[data-kind="value"] .tokenlist, .tokengroup[data-kind="font"] .tokenlist { columns: auto; }
+.token dt code { display: block; line-height: 1.45; }
+
+@media (max-width: 1180px) {
+  .swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tokengroup[data-kind="size"] .tokenlist { columns: 2; }
+}
+@media (max-width: 900px) {
+  .c-tokens > .tokengroup[data-kind] { grid-column: 1; grid-row: auto; }
+  .tokengroup[data-kind="size"] .tokenlist { columns: 2; }
+}
+@media (max-width: 720px) {
+  .tokengroup { padding: 0 var(--s4) var(--s4); }
+  .tokengroup > .c-sublabel { margin-inline: calc(var(--s4) * -1); padding-inline: var(--s4); }
+  .tokengroup > .c-sublabel::before { left: calc(var(--s4) / 2 - var(--s1)); }
+  .tokengroup > .c-sublabel::after { margin-inline-end: calc(var(--s4) * -1); }
+  .swatches { grid-template-columns: minmax(0, 1fr); }
+  .swatch { grid-template-columns: var(--w-chip) minmax(0, 1fr); }
+  .swatches .swatch__chip { height: var(--h-chip); min-height: 0; }
+  .tokengroup[data-kind="size"] .tokenlist { columns: 1; }
+  .token { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); column-gap: var(--s3); }
+  .tokengroup[data-kind="size"] .token dd { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* ---------- motion: chrome only, once or slow, never on text ---------- */

@@ -109,6 +109,16 @@
   --col-label: 11rem;
   --col-when: 7.5rem;
   --row-h: 6.5rem;
+  --row-h-idx: 8.75rem;
+  --fs-coll: clamp(1.75rem, 1.1rem + 1.6vw, 2.5rem);
+  --fs-idx-title-sm: 1.75rem;
+  --fs-idx-year-sm: 1.75rem;
+  --fs-idx-year: 2.875rem;
+  --fs-idx-title: 2.375rem;
+  --col-idx-year: 6.5rem;
+  --col-idx-meta: 20rem;
+  --idx-type-x: 8rem;
+  --idx-role-x: 11.5rem;
   --portrait-wide: 17rem;
   --fs-code: 0.95rem;
   --radius: 0;
@@ -186,4 +196,56 @@ main { overflow-x: clip; }
   0% { transform: scale(0.94); opacity: 0; }
   30% { opacity: 0.6; }
   100% { transform: scale(1.06); opacity: 0; }
+}
+
+/* Deep Water only: the Work index as large type, short lines, one hairline per row. */
+body[data-page="work"] main > .c-pagehead:first-child { margin-block-start: var(--sp-5); }
+body[data-page="work"] .c-filters { margin-block-start: var(--sp-3); padding-block-start: var(--sp-2); padding-block-end: var(--sp-2); }
+body[data-page="work"] .filter { padding-block: 0; gap: var(--sp-2); }
+body[data-page="work"] .filter__list { gap: 0 var(--sp-3); }
+body[data-page="work"] .chip { padding-inline: 0; border-width: 0 0 1px 0; border-style: solid; border-color: var(--clear); background: none; color: var(--text-soft); }
+body[data-page="work"] .chip:hover { color: var(--text); border-color: var(--rule-strong); }
+body[data-page="work"] .chip[aria-current] { background: none; border-color: var(--accent); color: var(--accent-text); }
+body[data-page="work"] .c-index { margin-block-start: 0; border-top: 0; padding-block-start: var(--sp-2); }
+body[data-page="work"] table.index tbody tr { border-bottom: 1px solid var(--rule); }
+body[data-page="work"] table.index .row__year { color: var(--text-faint); }
+body[data-page="work"] table.index .row__org { font-family: var(--font-mono); font-size: var(--fs-micro); letter-spacing: var(--track-mono); text-transform: uppercase; color: var(--text); }
+body[data-page="work"] .collection__name { font-size: var(--fs-coll); }
+body[data-page="work"] table.index .row__org { color: var(--text-soft); }
+body[data-page="work"] table.index .row__title { text-wrap: balance; }
+
+@media (min-width: 64.0625rem) {
+  body[data-page="work"] .filter { grid-template-columns: var(--filter-col) minmax(0, 1fr); }
+  body[data-page="work"] table.index tr {
+    grid-template-columns: var(--col-idx-year) minmax(0, 1fr) var(--col-idx-meta);
+    grid-template-rows: auto auto auto;
+    column-gap: var(--sp-4);
+    align-items: baseline;
+  }
+  body[data-page="work"] table.index thead th[data-col="year"] { grid-column: 1; }
+  body[data-page="work"] table.index thead th[data-col="title"] { grid-column: 2; justify-self: start; }
+  body[data-page="work"] table.index thead th[data-col="about"] { grid-column: 2; justify-self: start; margin-inline-start: var(--sp-6); }
+  body[data-page="work"] table.index thead th[data-col="org"] { grid-column: 3; }
+  body[data-page="work"] table.index thead th[data-col="type"] { grid-column: 3; justify-self: start; margin-inline-start: var(--idx-type-x); }
+  body[data-page="work"] table.index thead th[data-col="role"] { grid-column: 3; justify-self: start; margin-inline-start: var(--idx-role-x); }
+  body[data-page="work"] table.index tbody tr { min-height: var(--row-h-idx); padding-block: var(--sp-2) var(--sp-2); align-content: start; }
+  body[data-page="work"] table.index tbody .row__year { grid-column: 1; grid-row: 1; font-size: var(--fs-idx-year); }
+  body[data-page="work"] table.index tbody .row__title,
+  body[data-page="work"] table.index tbody tr:has(.row__about:not(:empty)) .row__title { grid-column: 2; grid-row: 1; align-self: baseline; font-size: var(--fs-idx-title); line-height: var(--lh-tight); }
+  body[data-page="work"] table.index tbody .row__about { grid-column: 2; grid-row: 2; align-self: baseline; margin-block-start: var(--sp-1); }
+  body[data-page="work"] table.index tbody .row__org { grid-column: 3; grid-row: 1; align-self: baseline; }
+  body[data-page="work"] table.index tbody .row__type { grid-column: 3; grid-row: 2; align-self: baseline; margin-block-start: var(--sp-1); }
+  body[data-page="work"] table.index tbody .row__role { grid-column: 3; grid-row: 3; align-self: start; margin-block-start: var(--sp-0);   body[data-page="work"] table.index thead { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); }
+  body[data-page="work"] table.index tbody { border-top: 1px solid var(--rule-strong); }
+}
+}
+
+@media (max-width: 64rem) {
+  body[data-page="work"] table.index tbody .row__title { font-size: var(--fs-idx-title-sm); line-height: var(--lh-tight); }
+  body[data-page="work"] table.index tbody .row__year { font-size: var(--fs-idx-year-sm); }
+}
+
+@media (min-width: 64.0625rem) {
+  body[data-page="work"] table.index thead { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); }
+  body[data-page="work"] table.index tbody { border-top: 1px solid var(--rule-strong); }
 }
