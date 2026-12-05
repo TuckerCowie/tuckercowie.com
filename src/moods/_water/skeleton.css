@@ -1111,7 +1111,7 @@ table.ledger tbody tr { padding-block: var(--sp-3); }
 .token dt code, .token dd code { font-family: var(--font-mono); font-size: var(--fs-mono); }
 .token dt code { color: var(--text); }
 .tokengroup[data-kind="font"] .token { grid-template-columns: var(--col-label) minmax(0, 1fr); column-gap: var(--gap); padding-block: var(--sp-3); }
-.token__sample { display: block; font-size: var(--fs-sample); line-height: var(--lh-snug); color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: clip; }
+.token__sample { display: block; font-size: var(--fs-sample); line-height: var(--lh-snug); color: var(--text); }
 .tokengroup[data-kind="font"] .token dd code { display: block; margin-block-start: var(--sp-1); color: var(--text-soft); overflow-wrap: anywhere; }
 .tokengroup[data-kind="size"] .tokenlist { columns: 2; column-gap: var(--gap); padding-block-start: var(--sp-1); }
 .tokengroup[data-kind="size"] .token { grid-template-columns: var(--tok-name) minmax(0, 1fr); column-gap: var(--sp-2); padding-block: var(--sp-1); min-height: var(--tok-row); align-items: center; }
