@@ -116,6 +116,7 @@
   --col-when: 7.5rem;
   --row-h: 6.5rem;
   --row-h-idx: 8.75rem;
+  --accent-rule: 2px;
   --fs-coll: clamp(1.75rem, 1.1rem + 1.6vw, 2.5rem);
   --fs-idx-title-sm: 1.75rem;
   --fs-idx-year-sm: 1.75rem;
@@ -254,4 +255,21 @@ body[data-page="work"] table.index .row__title { text-wrap: balance; }
 @media (min-width: 64.0625rem) {
   body[data-page="work"] table.index thead { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); }
   body[data-page="work"] table.index tbody { border-top: 1px solid var(--rule-strong); }
+}
+
+/* Work index, final pass: the title is the page's monument, the index opens
+   on the accent, and each row's meta is one tight stack beside its title. */
+body[data-page="work"] .c-pagehead .c-title { font-size: var(--fs-display); line-height: var(--lh-display); font-weight: var(--w-display-xl); }
+body[data-page="work"] .chip[aria-current] { border-bottom-width: var(--accent-rule); }
+@media (min-width: 64.0625rem) {
+  body[data-page="work"] table.index tbody { border-top-color: var(--accent); }
+  body[data-page="work"] table.index tr { grid-template-rows: auto auto auto; }
+  body[data-page="work"] table.index tbody tr { min-height: 0; padding-block: var(--sp-4); row-gap: 0; align-items: start; }
+  body[data-page="work"] table.index tbody .row__title,
+  body[data-page="work"] table.index tbody tr:has(.row__about:not(:empty)) .row__title { grid-row: 1 / span 2; align-self: start; }
+  body[data-page="work"] table.index tbody .row__year { grid-row: 1 / span 2; align-self: start; line-height: var(--lh-tight); }
+  body[data-page="work"] table.index tbody .row__about { grid-row: 3; align-self: start; margin-block-start: 0; }
+  body[data-page="work"] table.index tbody .row__org { grid-row: 1; align-self: start; padding-block-start: var(--sp-1); line-height: var(--lh-snug); }
+  body[data-page="work"] table.index tbody .row__type { grid-row: 2; align-self: start; margin-block-start: 0; line-height: var(--lh-snug); }
+  body[data-page="work"] table.index tbody .row__role { grid-row: 3; align-self: start; margin-block-start: 0; }
 }
