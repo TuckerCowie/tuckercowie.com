@@ -22,7 +22,7 @@ Written by `tools/critic-log.mjs` from the saved results.
 | Still Water | Specimen | Ours | clear | 8 |
 | Deep Water | Home | Ours | narrow | 8 |
 | Deep Water | Case study | Ours | clear | 8 |
-| Deep Water | Work index | The reference | narrow | 8 |
+| Deep Water | Work index | Ours | narrow | 9 |
 | Deep Water | Works ledger | Ours | clear | 8 |
 | Deep Water | Profile | Ours | narrow | 8 |
 | Deep Water | Systems | Ours | narrow | 8 |
@@ -1466,3 +1466,30 @@ Where ours falls short of the pins:
 3. Amber as a true second signal. D09-15 and D02-02 place one orange element decisively; in ours amber appears only as a tiny dashed 'DRAFT' chip and a diamond glyph, so the page is effectively mono-cyan.
 4. Panel hierarchy. B03-18 varies panel sizes and nests them; ours stacks five full-width panels of the same construction, so the page rhythm is a uniform list, not a console.
 5. Labelling on swatches and specs. I06-29's spec sheet ties every item to a name and a rating; our page's colour grid and type rows lack role and size labels, so the specimen is less of a spec sheet than the pins.
+
+### Round 9
+
+#### Deep Water, Work index: ours picked (narrow)
+
+ours reads as a designed index; the reference reads as a list with dashboard controls bolted on. - **Structure:** our page's desktop runs a quiet left rail of mono labels (WORK, FILTERS, INDEX, COLLECTIONS) against one content column at x=264. Every section hangs off the same two edges, and a bright rule under "WORK, NEWEST FIRST / 7 ENTRIES" announces the table. - **Accent:** ours spends the luminous colour on three thin cyan underlines under "All", so the eye goes to the serif titles. the reference's two filled cyan "All" rectangles are the brightest, heaviest objects on the page and the first read lands on a filter state. Boxed mono chips are also the generic dark-UI look the mood bans. - **Rows:** our page's title is closer to its year (400 against 264) and its meta is three clearly tiered lines. the reference's titles float 190px from the year, with four same-weight grey meta lines that blur type, role and note together. - **Collections:** our page's three open serif cards under hairlines stay in the type system. the reference's bordered box with bold sans sub-links breaks it and looks like a template card. - **Phone:** our page's entries are compact and scannable, about 150px each, with year and type on one line. the reference spends about 300px per entry, shows four entries in 1800px, and breaks titles badly ("B2B SaaS smart pool / CRM", "B2C IoT smart pool / app"). The margin is narrow because the reference has the more monumental scale and air. Its "Work" title sits whole with a kicker, and its phone filters are short. our page's phone opens with about 650px of filter links before the first entry, its desktop title is cut by the top edge, and its accent is so sparing that the mood is almost unlit.
+
+Defects of ours, most damaging first:
+
+1. Phone, top of page: the filter block runs from y=145 to y=650 (TYPE, ORGANISATION and SKILL with 13 skill links over seven wrapped lines) before the first entry. The door to the work is more than a screen and a half down. Collapse SKILL behind a disclosure or a single horizontally scrolling line.
+2. Desktop, top edge: the display "Work" is sliced through its cap height at y=0, with the W and k tops missing. Either the heading overflows its line box or the section has no top padding. Give it at least a cap-height of clear space above and align the rail label "WORK" to its baseline, not to the cut tops.
+3. Desktop filters, x=408 to 1370: the SKILL list is 13 items at about 14px wrapping to three ragged lines, with counts in a dimmer grey that sit at uneven distances from their words. It is the densest, smallest text on the page and reads as a tag cloud, not calm typography. The wrapped lines also start at x=408 under "All", so "All" loses its place as the head of the row.
+4. Desktop rows, meta column at x=1072: the organisation ("KETO ours.I.") is set smaller and dimmer than the type ("CASE STUDY") below it, so the less useful word wins. Role lines switch to sans at a third size, giving three styles in three lines. Certification rows have two lines and are 120px tall against 143px for the others, so the row rhythm stutters.
+5. Desktop rows: a dead band of about 220px sits between the end of the longest title (x=850) and the meta column (x=1072), and wider on short titles. The summary line ("Keto became Clyr.", "Visuals limited by confidentiality") sits alone under the title in small grey and reads as an orphan, especially when a confidentiality notice takes the summary's place.
+6. Phone, index header at y=690 to 745: "INDEX", "7 ENTRIES" and "WORK, NEWEST FIRST" stack as three identical mono lines with no hierarchy and no rule. The desktop's bright rule and left/right split are lost.
+7. Phone entries: the summary or confidentiality note sits between the title and the organisation, splitting the meta. The order runs year/type, title, note, org, role. Put org and role together directly under the title and the note last.
+8. Phone filters: each group label (TYPE, ORGANISATION, SKILL) sits about 40px from the chips above and 40px from its own chips below, so it belongs to neither. Tighten label-to-own-chips to about 16px.
+9. Mood: the luminous accent appears only as three 2px underlines, and the ground is flat navy with no sense of depth or surface. It is calm but under-lit; nothing on the page is "luminous". Years in dim grey-blue at about 44px are also the lowest-contrast large elements and look washed out rather than deep.
+10. Desktop bottom: the Collections cards have a hairline above each card as well as the full-width section rule 50px higher, a doubled rule. The third card's description ("Products and systems, with an honest status") is a different kind of line from "3 entries" and "2 entries", so the set is not parallel.
+
+Where ours falls short of the pins:
+
+1. Against D17-22 (monumental numeral on a navy spread with tiny captions): our page's one monumental element, the "Work" title, is cut off by the top edge, and nothing else reaches that scale. The years at about 44px in dim grey are timid where the pin makes the numeral the whole composition.
+2. Against D14-04 (large pale numerals with thin caps labels, centred and airy): our page's filter block is a dense 14px tag cloud over three lines, the opposite of the pin's few figures with generous air. The meta column mixes three text styles where the pin holds to two.
+3. Against K06-05 and K01-29 (a single luminous light as the content): our page's accent is three hairline underlines. There is no one place where light gathers, so the page is dark but not luminous.
+4. Against K09-01 and A03-04 (dark as material, depth lit from within): our page's ground is one flat navy with uniform hairlines. No tonal step, surface or lit region suggests depth below a surface.
+5. Against the pins' economy generally: the phone opens with 650px of filter links before any content, where every pin puts its one subject first.
